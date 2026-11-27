@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "worldtouch",
+  "account_id": "6527cc10d68ccc0db5361d5f54370741",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Static Next.js export (`output: "export"` → `out/`).
+  // Deploy after `npm run build`. Workers Builds should use the same command.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Custom domains (www + apex) are attached after nameservers are live.
+  // See CLOUDFLARE.md. Keep this file deployable before DNS cutover.
+}
+

@@ -1,0 +1,2 @@
+# Path redirects only (Workers Static Assets). Host redirects (apex → www)
+# are handled by a Cloudflare Redirect Rule after DNS is live — see CLOUDFLARE.md.
