@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { SiteSocialLinks } from "@/components/layout/site-social";
 import { cn } from "cn";
 import { siteConfig } from "@/data/site";
 
@@ -25,47 +26,6 @@ const navItems = [
 ];
 
 const navUnderline = "nav-underline";
-
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M20.5 3.5A11 11 0 0 0 2.1 16.8L1 23l6.4-1.1A11 11 0 0 0 20.5 3.5Zm-8.5 17a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-3.8.6.6-3.7-.2-.3A9.1 9.1 0 1 1 12 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c0-.1-.6-1.4-.8-1.9s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4 15 15 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z" />
-    </svg>
-  );
-}
-
-function WhatsAppButton({
-  className,
-  fullWidth = false,
-  onNavigate,
-}: {
-  className?: string;
-  fullWidth?: boolean;
-  onNavigate?: () => void;
-}) {
-  return (
-    <a
-      href={siteConfig.whatsapp}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`WhatsApp ${siteConfig.phone}`}
-      onClick={onNavigate}
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#25D366] font-medium text-[#07341c] transition duration-300 hover:-translate-y-0.5 hover:bg-[#3dde74]",
-        fullWidth ? "h-12 w-full text-sm" : "h-9 px-3.5 text-sm",
-        className
-      )}
-    >
-      <WhatsAppIcon className="size-4 shrink-0" />
-      <span>{fullWidth ? `WhatsApp · ${siteConfig.phone}` : "WhatsApp"}</span>
-    </a>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -108,7 +68,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <WhatsAppButton />
+          <SiteSocialLinks size="sm" className="ml-1" includeFacebook={false} />
           <Link
             href="/contact/"
             className="plan-trip h-9 shrink-0 px-3.5 text-sm whitespace-nowrap 2xl:px-4"
@@ -191,10 +151,14 @@ export function SiteHeader() {
                   })}
                 </div>
                 <div className="mt-6 border-t border-white/10 pt-6 sm:mt-8 sm:pt-7">
-                  <WhatsAppButton
-                    fullWidth
-                    onNavigate={() => setOpen(false)}
-                  />
+                  <SiteSocialLinks size="md" showLabel includeFacebook={false} />
+                  <a
+                    href={siteConfig.phoneHref}
+                    onClick={() => setOpen(false)}
+                    className="mt-4 block text-sm text-white/70 transition-colors hover:text-white"
+                  >
+                    {siteConfig.phone}
+                  </a>
                 </div>
                 <div className="mt-auto flex flex-col gap-3 pt-6 sm:pt-8">
                   <Link
